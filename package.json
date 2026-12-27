@@ -24,65 +24,47 @@
     "url": "https://github.com/ali-master/pingu/issues"
   },
   "files": [
-    "dist",
-    "assets"
+    "dist/pingu.js"
   ],
   "homepage": "https://github.com/ali-master/pingu#readme",
   "logo": "https://raw.githubusercontent.com/ali-master/pingu/master/assets/logo.svg",
-  "bin": "dist/pingu",
+  "bin": {
+    "pingu": "dist/pingu.js"
+  },
   "type": "module",
   "engines": {
-    "node": ">=18.0.0",
-    "bun": ">=1.0.0",
-    "npm": ">=8.0.0"
+    "node": ">=18.3.0"
   },
   "scripts": {
-    "build": "bun build --compile --minify --sourcemap ./src/cli.tsx --outfile dist/pingu",
-    "dev": "tsc --watch",
+    "build": "bun run build:cli && bun run build:binary",
+    "build:cli": "bun build --target=node --minify ./src/cli.ts --outfile dist/pingu.js",
+    "build:binary": "bun build --compile --trim --minify ./src/cli.ts --outfile dist/pingu",
+    "dev": "bun --watch src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "cross-env CI=true vitest --typecheck",
-    "test:watch": "bun run test --watch",
-    "test:ui": "bun run test:watch --ui --coverage.enabled=true",
-    "test:bench": "bun run test bench",
-    "test:coverage": "bun run test run --coverage",
-    "test:debug": "vitest --inspect-brk --pool forks --poolOptions.forks.singleFork",
-    "test:debug:watch": "bun run test:debug --watch --poolOptions.threads.isolate false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui --coverage",
+    "test:bench": "vitest bench",
+    "test:coverage": "vitest run --coverage",
+    "test:debug": "vitest run --inspect-brk --no-file-parallelism",
+    "test:debug:watch": "vitest --inspect-brk --no-file-parallelism",
     "format": "prettier --write src tests",
-    "prepublish:next": "bun run build",
+    "prepack": "bun run build:cli",
     "publish:next": "bun publish --access public --tag next",
-    "prepublish:npm": "bun run build",
     "publish:npm": "bun publish --access public",
     "prerelease": "bun run build",
-    "release": "release-it",
-    "preinstall": "bunx only-allow bun"
-  },
-  "dependencies": {
-    "@inkjs/ui": "^2.0.0",
-    "gradient-string": "^3.0.0",
-    "ink": "^6.2.3",
-    "meow": "^13.2.0",
-    "react": "^19.1.1"
+    "release": "release-it"
   },
   "devDependencies": {
-    "@sindresorhus/tsconfig": "^8.0.1",
-    "@testing-library/react": "^16.3.0",
-    "@types/bun": "^1.2.21",
-    "@types/react": "^19.1.12",
-    "@vitest/coverage-v8": "^3.2.4",
-    "@vitest/ui": "^3.2.4",
-    "chalk": "^5.6.0",
-    "cross-env": "^10.0.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "ink-testing-library": "^4.0.0",
-    "prettier": "^3.6.2",
-    "react-devtools-core": "^6.1.5",
-    "release-it": "^19.0.4",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.2",
-    "vitest": "^3.2.4"
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "prettier": "^3.10.3",
+    "release-it": "^21.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "bun@1.2.21",
+  "packageManager": "bun@1.5.0",
   "publishConfig": {
     "access": "public"
   }

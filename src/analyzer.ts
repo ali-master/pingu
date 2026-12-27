@@ -1,3 +1,4 @@
+import type { PingEntry } from "./types/entry";
 import type { PingAnalysisOptions } from "./types/options";
 import type { PingAnalysisResult } from "./types/analysis-result";
 import { calculateTimeStatistics } from "./helpers/calculate-time-statistics";
@@ -11,41 +12,24 @@ import { generateRecommendation } from "./helpers/recommendations";
 import { formatTimeHuman } from "./helpers/format-time";
 import { parsePingOutput } from "./helpers/parse-output";
 
-/**
- * Cross-platform ping command result analyzer
- *
- * Parses ping output from Windows, Linux, and macOS systems to extract
- * comprehensive network performance metrics and provide actionable insights.
- *
- * Process Flow:
- * ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
- * │   Raw Ping      │───▶│   Parse Lines    │───▶│  Extract Data   │
- * │   Output        │    │   Multi-platform │    │   Structures    │
- * └─────────────────┘    └──────────────────┘    └─────────────────┘
- *          │                       │                       │
- *          ▼                       ▼                       ▼
- * ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
- * │  Categorize     │    │  Calculate       │    │  Generate       │
- * │  Responses      │───▶│  Statistics      │───▶│  Insights       │
- * └─────────────────┘    └──────────────────┘    └─────────────────┘
- */
 export function analyzePingResult(
-  pingOutput: string,
+  output: string,
+  options?: PingAnalysisOptions,
+): PingAnalysisResult {
+  return analyzeEntries(parsePingOutput(output), options);
+}
+
+export function analyzeEntries(
+  entries: PingEntry[],
   options: PingAnalysisOptions = {},
 ): PingAnalysisResult {
-  const { timeoutThreshold = 1000, jitterThreshold = 50, stabilityThreshold = 95 } = options;
-
-  // Parse the ping output into structured entries
-  const entries = parsePingOutput(pingOutput);
-
-  // Extract successful response times and calculate basic statistics
-  const responseTimes = entries
-    .filter((entry: any) => entry.isSuccess && entry.responseTime !== null)
-    .map((entry: any) => entry.responseTime!);
-
-  const sequenceNumbers = entries
-    .map((entry: any) => entry.sequenceNumber)
-    .filter((seq: any): seq is number => seq !== null);
+  const { jitterThreshold = 50, stabilityThreshold = 95 } = options;
+  const responseTimes: number[] = [];
+  const sequenceNumbers: number[] = [];
+  for (const entry of entries) {
+    if (entry.isSuccess && entry.responseTime !== null) responseTimes.push(entry.responseTime);
+    if (entry.sequenceNumber !== null) sequenceNumbers.push(entry.sequenceNumber);
+  }
 
   // Calculate basic metrics
   const totalPackets = entries.length;
@@ -63,33 +47,30 @@ export function analyzePingResult(
 
   // Advanced metrics
   const jitter = calculateJitter(responseTimes);
-  const consistency = calculateConsistency(responseTimes, jitterThreshold);
+  const consistency = successfulPackets ? calculateConsistency(jitter, jitterThreshold) : 0;
   const timeDistribution = createTimeDistribution(responseTimes);
-
-  // Performance scoring
-  const networkQualityScore = calculateNetworkQuality(
-    (successfulPackets / totalPackets) * 100,
-    timeStats.avg,
-    jitter,
-    consistency,
-  );
-
-  const networkQualityText = getNetworkQualityText(networkQualityScore);
-
-  // Improved stability calculation considering multiple factors
-  const packetLossRate = (failedPackets / totalPackets) * 100;
-  const isStable =
-    packetLossRate <= 5 && // Less than 5% packet loss
-    (consistency >= 60 || (jitter !== null && jitter <= 100)) && // Reasonable consistency OR low jitter
-    streakStats.longestFailure <= Math.max(2, totalPackets * 0.1); // Failure streaks are short
-
-  const recommendedAction = generateRecommendation(networkQualityScore, isStable, errorStats);
 
   // Calculate specific rates
   const successRate = totalPackets > 0 ? (successfulPackets / totalPackets) * 100 : 0;
   const failureRate = totalPackets > 0 ? (failedPackets / totalPackets) * 100 : 0;
   const timeoutRate = totalPackets > 0 ? (errorStats.timeouts / totalPackets) * 100 : 0;
   const unreachableRate = totalPackets > 0 ? (errorStats.unreachable / totalPackets) * 100 : 0;
+
+  // Performance scoring
+  const networkQualityScore =
+    successfulPackets === 0
+      ? 0
+      : calculateNetworkQuality(successRate, timeStats.avg, jitter, consistency);
+
+  const networkQualityText = getNetworkQualityText(networkQualityScore);
+
+  // Improved stability calculation considering multiple factors
+  const isStable =
+    successRate >= stabilityThreshold &&
+    (consistency >= 60 || (jitter !== null && jitter <= 100)) && // Reasonable consistency OR low jitter
+    streakStats.longestFailure <= Math.max(2, totalPackets * 0.1); // Failure streaks are short
+
+  const recommendedAction = generateRecommendation(networkQualityScore, isStable, errorStats);
 
   return {
     totalPackets,
@@ -115,8 +96,8 @@ export function analyzePingResult(
     timeouts: errorStats.timeouts,
     unreachableHosts: errorStats.unreachable,
     otherErrors: errorStats.other,
-    responseTimes: Object.freeze([...responseTimes]),
-    sequenceNumbers: Object.freeze([...sequenceNumbers]),
+    responseTimes: Object.freeze(responseTimes),
+    sequenceNumbers: Object.freeze(sequenceNumbers),
     timeDistribution,
     networkQualityScore,
     networkQualityText,

@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, test, expect, beforeEach, afterEach } from "vitest";
 import { buildPingArgs } from "../../src/utils/ping-command";
 
 describe("buildPingArgs", () => {

@@ -1,6 +1,6 @@
 <div align="center">
 
-![Pingu Logo](assets/logo.svg)
+![Pingu Logo](https://raw.githubusercontent.com/ali-master/pingu/master/assets/logo.svg)
 
 # 🐧 PINGU
 
@@ -15,22 +15,29 @@
 
 ---
 
-<div align="center">
-  <img src="assets/demo.png" alt="Pingu Demo" style="border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); margin: 20px 0;">
-</div>
+![Pingu terminal dashboard with a simulated latency trace and one lost packet](https://raw.githubusercontent.com/ali-master/pingu/master/assets/terminal.svg)
 
 ## ✨ Features
 
-- 🎨 **Beautiful Terminal UI** - Built with [Ink](https://github.com/vadimdemedes/ink) and [Ink UI](https://github.com/vadimdemedes/ink-ui) components
+- 🎨 **Beautiful Terminal UI** - A live packet timeline, color-coded latency plot and responsive statistics
 - 📊 **Real-time Monitoring** - Live ping results with animated progress indicators
 - 🔍 **Comprehensive Analysis** - Detailed network quality metrics, jitter analysis, and performance scoring
 - 📱 **Responsive Design** - Adapts to different terminal sizes (narrow, medium, wide layouts)
 - 🌐 **Cross-platform** - Works on Windows, macOS, Linux, and OpenBSD
 - 📁 **Export Support** - Save detailed analysis results to JSON files
 - 🎯 **Advanced Metrics** - Packet loss, response time distribution, streak analysis, and more
-- ⚡ **Fast & Lightweight** - Single binary with no dependencies
+- ⚡ **Fast & Lightweight** - Standalone binaries and a portable npm CLI with zero runtime package dependencies
 
 ## 🚀 Quick Start
+
+### npm
+
+The npm CLI runs on Node.js 18.3+ and uses the system `ping` command. Standalone downloads include their own runtime.
+
+```bash
+npm install --global @usex/pingu
+pingu -c 20 --chart 1.1.1.1
+```
 
 ### One-line Installation
 
@@ -124,7 +131,7 @@ curl -L https://github.com/ali-master/pingu/releases/download/v1.0.0/pingu-linux
 ### From Source
 
 ```bash
-# Prerequisites: Bun 1.0+
+# Requires Bun 1.5+ and the system ping command
 git clone https://github.com/ali-master/pingu.git
 cd pingu
 bun install
@@ -220,7 +227,7 @@ Options
   --count, -c       Number of ping packets to send (default: unlimited)
   --chart, -ch      Display chart (default: false)
   --display, -d     Number of ping packets to display (default: 8)
-  --interval, -i    Wait interval seconds between sending each packet (default: 1)
+  --interval, -i    Seconds between packets on Unix (default: 1)
   --timeout, -t     Time to wait for a response, in seconds (default: 5)
   --size, -s        Number of data bytes to be sent (default: 56)
   --export, -e      Export results to JSON file after completion
@@ -236,26 +243,17 @@ Examples
   $ pingu completion bash > ~/.local/share/bash-completion/completions/pingu
 ```
 
-### Interface Overview
+### Reading the dashboard
 
-Pingu provides a comprehensive real-time interface that includes:
+The packet feed shows the newest replies first. The history strip runs from oldest to newest, with a cross for each loss. Use `--chart` to replace that strip with a latency plot scaled to the highest visible sample. Each bar represents a packet. The quality meter runs from 0 to 100.
 
-- **📡 Live Feed** - Real-time ping results with status indicators
-- **📊 Quick Statistics** - Packet counts, success rates, and loss percentages
-- **📈 Performance Overview** - Success/error rate progress bars
-- **🌐 Network Quality** - Overall network quality scoring and assessment
-- **⏱️ Response Time Analysis** - Min, max, average, median, and jitter metrics
-- **🔥 Streak Analysis** - Current and historical success/failure streaks
-- **🚨 Error Analysis** - Detailed breakdown of timeout and unreachable errors
-- **🔬 Advanced Metrics** - Response time distribution and sequence analysis
+Packet counts and loss cover the entire session. Latency, streaks and quality use the latest 256 packets. Pingu keeps only that window or the requested `--display` history, whichever is larger. With `--export` it keeps all entries in memory and writes a full-session JSON report on completion or Ctrl+C. On systems that only report missing replies in the final summary, Pingu appends those timeouts at the end. Their exact positions are unknown.
 
 ## 🎨 Responsive Design
 
-Pingu automatically adapts its interface based on your terminal size:
+The dashboard adjusts to both terminal width and height. Small terminals show a compact summary. Wider terminals add a second column for timing and streaks, then the response time distribution as space permits.
 
-- **Narrow (< 60 cols)**: Compact layout with essential information
-- **Medium (60-120 cols)**: Standard layout with most features
-- **Wide (≥ 120 cols)**: Full layout with advanced metrics and dual-column displays
+Set `NO_COLOR=1` to disable color. When piped to a file or another command, Pingu prints one line per observed reply or error followed by a plain-text summary.
 
 ## 📊 Network Quality Metrics
 
@@ -328,8 +326,8 @@ pingu completion <TAB>  # → bash zsh fish
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) 1.0+ (recommended) or Node.js 18+
-- TypeScript 5.0+
+- [Bun](https://bun.sh/) 1.5+ for installation and builds
+- Node.js 24.15+ for development tools and the system `ping` command
 
 ### Development Setup
 
@@ -341,8 +339,8 @@ cd pingu
 # Install dependencies
 bun install
 
-# Start development mode
-bun run dev
+# Start development mode against loopback
+bun run dev --chart 127.0.0.1
 
 # Type checking
 bun run typecheck
@@ -356,21 +354,13 @@ bun run build
 
 ### Project Structure
 
-```
-pingu/
-├── src/
-│   ├── cli.tsx           # CLI entry point and argument parsing
-│   ├── app.tsx           # Main React component with responsive UI
-│   ├── analyzer.ts       # Ping output analysis logic
-│   ├── types/
-│   │   ├── entry.ts      # Ping entry type definitions
-│   │   └── analysis-result.ts # Analysis result interface
-│   └── helpers/
-│       └── parse-line.ts # Ping output parsing utilities
-├── assets/               # Logo designs and brand assets
-├── dist/                # Compiled binary output
-└── scripts/             # Build and deployment scripts
-```
+- `src/cli.ts` parses and validates arguments, help and completions.
+- `src/run-ping.ts` manages the child process, input lines, signals and terminal refresh.
+- `src/session.ts` tracks counts, bounds the live history and prepares JSON reports.
+- `src/analyzer.ts` computes statistics from parsed entries or raw ping output.
+- `src/dashboard.ts` renders the terminal view and plain-text logs.
+
+`bun run build:cli` produces `dist/pingu.js` for npm. `bun run build:binary` produces the standalone `dist/pingu` for the current platform using Bun’s experimental `--trim` flag. `bun run build` builds both.
 
 ## 🤝 Contributing
 
@@ -387,11 +377,10 @@ We welcome contributions! Please feel free to submit a Pull Request. For major c
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENCE](LICENCE) file for details.
 
 ## 🙏 Acknowledgments
 
-- Built with ❤️ using [Ink](https://github.com/vadimdemedes/ink) and [Ink UI](https://github.com/vadimdemedes/ink-ui)
 - Inspired by traditional ping utilities but with modern UX principles
 - Special thanks to the open-source community for tools and libraries
 

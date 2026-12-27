@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="678" viewBox="0 0 1160 678" role="img" aria-labelledby="title"><title id="title">Pingu monitoring one.one.one.one with simulated responses</title>
+<rect width="100%" height="100%" rx="18" fill="#101620"/>
+<path d="M0 54H1160" stroke="#293142"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#e1e9f3" xml:space="preserve">
+<text x="32" y="33" fill="#5fd7ff">$</text><text x="54" y="33">pingu --chart -c 50 one.one.one.one</text>
+<text x="40" y="89" fill="#5fd7ff" font-weight="700" textLength="60" lengthAdjust="spacingAndGlyphs"> ▄██▄ </text>
+<text x="120" y="89" fill="#5fd7ff" font-weight="700" textLength="90" lengthAdjust="spacingAndGlyphs">P I N G U</text>
+<text x="210" y="89" fill="#9297a3" font-weight="400" textLength="220" lengthAdjust="spacingAndGlyphs">   /   NETWORK MONITOR</text>
+<text x="990" y="89" fill="#00ffaf" font-weight="700" textLength="60" lengthAdjust="spacingAndGlyphs">◜ LIVE</text>
+<text x="1050" y="89" fill="#9297a3" font-weight="400" textLength="50" lengthAdjust="spacingAndGlyphs">  ·  </text>
+<text x="1100" y="89" fill="#e1e9f3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">35s</text>
+<text x="40" y="111" fill="#5fd7ff" font-weight="700" textLength="60" lengthAdjust="spacingAndGlyphs"> █••█ </text>
+<text x="120" y="111" fill="#e1e9f3" font-weight="700" textLength="150" lengthAdjust="spacingAndGlyphs">one.one.one.one</text>
+<text x="40" y="133" fill="#ffaf5f" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">▀█▼▼█▀</text>
+<text x="120" y="133" fill="#9297a3" font-weight="400" textLength="200" lengthAdjust="spacingAndGlyphs">1.1.1.1  ·  36 of 50</text>
+<text x="320" y="133" fill="#e1e9f3" font-weight="400" textLength="670" lengthAdjust="spacingAndGlyphs">                                                     35/36 received</text>
+<text x="990" y="133" fill="#9297a3" font-weight="400" textLength="50" lengthAdjust="spacingAndGlyphs">  /  </text>
+<text x="1040" y="133" fill="#ff5f87" font-weight="700" textLength="90" lengthAdjust="spacingAndGlyphs">2.8% loss</text>
+<text x="30" y="155" fill="#9297a3" font-weight="400" textLength="1100" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="30" y="177" fill="#9297a3" font-weight="400" textLength="300" lengthAdjust="spacingAndGlyphs">LATEST                        </text>
+<text x="330" y="177" fill="#9297a3" font-weight="400" textLength="300" lengthAdjust="spacingAndGlyphs">MEAN RTT                      </text>
+<text x="630" y="177" fill="#9297a3" font-weight="400" textLength="300" lengthAdjust="spacingAndGlyphs">JITTER                        </text>
+<text x="930" y="177" fill="#9297a3" font-weight="400" textLength="200" lengthAdjust="spacingAndGlyphs">QUALITY             </text>
+<text x="30" y="199" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">14.0 ms</text>
+<text x="330" y="199" fill="#5fd7ff" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">17.3 ms</text>
+<text x="630" y="199" fill="#af87ff" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">4.2 ms</text>
+<text x="930" y="199" fill="#00ffaf" font-weight="700" textLength="170" lengthAdjust="spacingAndGlyphs">Excellent  96/100</text>
+<text x="30" y="221" fill="#00ffaf" font-weight="700" textLength="1040" lengthAdjust="spacingAndGlyphs">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+<text x="1070" y="221" fill="#9297a3" font-weight="400" textLength="50" lengthAdjust="spacingAndGlyphs">┄┄┄┄┄</text>
+<text x="30" y="243" fill="#5fd7ff" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">LATENCY</text>
+<text x="100" y="243" fill="#9297a3" font-weight="400" textLength="150" lengthAdjust="spacingAndGlyphs">  /  36 samples</text>
+<text x="920" y="243" fill="#9297a3" font-weight="400" textLength="210" lengthAdjust="spacingAndGlyphs">peak 42.0 ms   × lost</text>
+<text x="470" y="265" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="500" y="265" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▁▁</text>
+<text x="440" y="287" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="470" y="287" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="500" y="287" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="200" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▇▇</text>
+<text x="350" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="440" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="470" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="500" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="530" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="560" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="770" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="980" y="309" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="50" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="80" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▅▅</text>
+<text x="110" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▃▃</text>
+<text x="140" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="170" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="200" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="230" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="260" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▃▃</text>
+<text x="290" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="320" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▃▃</text>
+<text x="350" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="380" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="410" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▃▃</text>
+<text x="440" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="470" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="500" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="530" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="560" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="590" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▇▇</text>
+<text x="620" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▂▂</text>
+<text x="650" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▅▅</text>
+<text x="680" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▄▄</text>
+<text x="710" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▇▇</text>
+<text x="740" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="770" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="830" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="860" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="890" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▃▃</text>
+<text x="920" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▅▅</text>
+<text x="950" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▇▇</text>
+<text x="980" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1010" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1040" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▆▆</text>
+<text x="1070" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▄▄</text>
+<text x="1100" y="331" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">▅▅</text>
+<text x="30" y="353" fill="#9297a3" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">··</text>
+<text x="50" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="80" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="110" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="140" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="170" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="200" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="230" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="260" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="290" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="320" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="350" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="380" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="410" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="440" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="470" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="500" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="530" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="560" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="590" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="620" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="650" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="680" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="710" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="740" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="770" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="800" y="353" fill="#ff5f87" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">× </text>
+<text x="830" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="860" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="890" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="920" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="950" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="980" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1010" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1040" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1070" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="1100" y="353" fill="#af87ff" font-weight="400" textLength="20" lengthAdjust="spacingAndGlyphs">██</text>
+<text x="30" y="375" fill="#af87ff" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">RTT MIX</text>
+<text x="130" y="375" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">0-50ms</text>
+<text x="200" y="375" fill="#5fd7ff" font-weight="700" textLength="20" lengthAdjust="spacingAndGlyphs">35</text>
+<text x="220" y="375" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">   /   </text>
+<text x="290" y="375" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">51-100ms</text>
+<text x="380" y="375" fill="#9297a3" font-weight="400" textLength="10" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="390" y="375" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">   /   </text>
+<text x="460" y="375" fill="#9297a3" font-weight="400" textLength="90" lengthAdjust="spacingAndGlyphs">101-200ms</text>
+<text x="560" y="375" fill="#9297a3" font-weight="400" textLength="10" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="570" y="375" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">   /   </text>
+<text x="640" y="375" fill="#9297a3" font-weight="400" textLength="90" lengthAdjust="spacingAndGlyphs">201-500ms</text>
+<text x="740" y="375" fill="#9297a3" font-weight="400" textLength="10" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="750" y="375" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">   /   </text>
+<text x="820" y="375" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">500ms+</text>
+<text x="890" y="375" fill="#9297a3" font-weight="400" textLength="10" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="30" y="397" fill="#5fd7ff" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">PACKETS</text>
+<text x="600" y="397" fill="#9297a3" font-weight="400" textLength="120" lengthAdjust="spacingAndGlyphs">newest first</text>
+<text x="720" y="397" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="397" fill="#af87ff" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">ANALYSIS</text>
+<text x="1060" y="397" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">session</text>
+<text x="30" y="419" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="419" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#36     </text>
+<text x="130" y="419" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">14.0 ms</text>
+<text x="310" y="419" fill="#af87ff" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">━━━</text>
+<text x="340" y="419" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">·······</text>
+<text x="440" y="419" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="419" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="419" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">Timeouts</text>
+<text x="830" y="419" fill="#e1e9f3" font-weight="400" textLength="300" lengthAdjust="spacingAndGlyphs">                             1</text>
+<text x="30" y="441" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="441" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#35     </text>
+<text x="130" y="441" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">13.0 ms</text>
+<text x="310" y="441" fill="#af87ff" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">━━━</text>
+<text x="340" y="441" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">·······</text>
+<text x="440" y="441" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="441" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="441" fill="#9297a3" font-weight="400" textLength="110" lengthAdjust="spacingAndGlyphs">Unreachable</text>
+<text x="860" y="441" fill="#e1e9f3" font-weight="400" textLength="270" lengthAdjust="spacingAndGlyphs">                          0</text>
+<text x="30" y="463" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="463" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#34     </text>
+<text x="130" y="463" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">15.0 ms</text>
+<text x="310" y="463" fill="#af87ff" font-weight="400" textLength="40" lengthAdjust="spacingAndGlyphs">━━━━</text>
+<text x="350" y="463" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">······</text>
+<text x="440" y="463" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="463" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="463" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">Low</text>
+<text x="780" y="463" fill="#e1e9f3" font-weight="400" textLength="350" lengthAdjust="spacingAndGlyphs">                            11.0 ms</text>
+<text x="30" y="485" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="485" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#33     </text>
+<text x="130" y="485" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">17.0 ms</text>
+<text x="310" y="485" fill="#af87ff" font-weight="400" textLength="40" lengthAdjust="spacingAndGlyphs">━━━━</text>
+<text x="350" y="485" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">······</text>
+<text x="440" y="485" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="485" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="485" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">Median</text>
+<text x="810" y="485" fill="#e1e9f3" font-weight="400" textLength="320" lengthAdjust="spacingAndGlyphs">                         16.0 ms</text>
+<text x="30" y="507" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="507" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#32     </text>
+<text x="130" y="507" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">19.0 ms</text>
+<text x="310" y="507" fill="#af87ff" font-weight="400" textLength="50" lengthAdjust="spacingAndGlyphs">━━━━━</text>
+<text x="360" y="507" fill="#9297a3" font-weight="400" textLength="50" lengthAdjust="spacingAndGlyphs">·····</text>
+<text x="440" y="507" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="507" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="507" fill="#9297a3" font-weight="400" textLength="40" lengthAdjust="spacingAndGlyphs">High</text>
+<text x="790" y="507" fill="#e1e9f3" font-weight="400" textLength="340" lengthAdjust="spacingAndGlyphs">                           42.0 ms</text>
+<text x="30" y="529" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="529" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#31     </text>
+<text x="130" y="529" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">16.0 ms</text>
+<text x="310" y="529" fill="#af87ff" font-weight="400" textLength="40" lengthAdjust="spacingAndGlyphs">━━━━</text>
+<text x="350" y="529" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">······</text>
+<text x="440" y="529" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="529" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="529" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">Std dev</text>
+<text x="820" y="529" fill="#e1e9f3" font-weight="400" textLength="310" lengthAdjust="spacingAndGlyphs">                         6.3 ms</text>
+<text x="30" y="551" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="551" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#30     </text>
+<text x="130" y="551" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">14.0 ms</text>
+<text x="310" y="551" fill="#af87ff" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">━━━</text>
+<text x="340" y="551" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">·······</text>
+<text x="440" y="551" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="551" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="551" fill="#9297a3" font-weight="400" textLength="110" lengthAdjust="spacingAndGlyphs">Consistency</text>
+<text x="860" y="551" fill="#e1e9f3" font-weight="400" textLength="270" lengthAdjust="spacingAndGlyphs">                      91.6%</text>
+<text x="30" y="573" fill="#00ffaf" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="50" y="573" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">#29     </text>
+<text x="130" y="573" fill="#e1e9f3" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs">12.0 ms</text>
+<text x="310" y="573" fill="#af87ff" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs">━━━</text>
+<text x="340" y="573" fill="#9297a3" font-weight="400" textLength="70" lengthAdjust="spacingAndGlyphs">·······</text>
+<text x="440" y="573" fill="#9297a3" font-weight="400" textLength="280" lengthAdjust="spacingAndGlyphs">1.1.1.1               ttl 56</text>
+<text x="720" y="573" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="573" fill="#9297a3" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">Streak</text>
+<text x="810" y="573" fill="#e1e9f3" font-weight="400" textLength="320" lengthAdjust="spacingAndGlyphs">                           10 ok</text>
+<text x="720" y="595" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="595" fill="#9297a3" font-weight="400" textLength="80" lengthAdjust="spacingAndGlyphs">Best run</text>
+<text x="830" y="595" fill="#e1e9f3" font-weight="400" textLength="300" lengthAdjust="spacingAndGlyphs">                         25 ok</text>
+<text x="720" y="617" fill="#9297a3" font-weight="400" textLength="30" lengthAdjust="spacingAndGlyphs"> │ </text>
+<text x="750" y="617" fill="#9297a3" font-weight="400" textLength="90" lengthAdjust="spacingAndGlyphs">Worst run</text>
+<text x="840" y="617" fill="#e1e9f3" font-weight="400" textLength="290" lengthAdjust="spacingAndGlyphs">                       1 lost</text>
+<text x="30" y="639" fill="#9297a3" font-weight="400" textLength="120" lengthAdjust="spacingAndGlyphs">Ctrl+C  stop</text>
+<text x="1050" y="639" fill="#00ffaf" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs">◆ Stable</text>
+</g></svg>

@@ -1,16 +1,15 @@
 {
-  "extends": "@sindresorhus/tsconfig",
   "compilerOptions": {
-    "outDir": "dist",
-    "noUncheckedIndexedAccess": false,
-    "allowImportingTsExtensions": false,
-    "allowArbitraryExtensions": false,
-    "noPropertyAccessFromIndexSignature": false,
+    "target": "ES2022",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "resolveJsonModule": true
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "tests", "vitest.config.ts"]
 }

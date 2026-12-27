@@ -13,7 +13,7 @@ export function parsePingLine(line: string): PingEntry | null {
   }
 
   // Handle timeout cases
-  if (line.toLowerCase().includes("timeout")) {
+  if (/timeout|timed out|no answer yet/i.test(line)) {
     const seqMatch = line.match(/icmp_seq[=\s]+(\d+)/i);
     return {
       sequenceNumber: seqMatch ? parseInt(seqMatch[1], 10) : null,
@@ -26,7 +26,7 @@ export function parsePingLine(line: string): PingEntry | null {
   }
 
   // Handle unreachable cases
-  if (line.toLowerCase().includes("unreachable")) {
+  if (/unreachable|no route to host|host is down/i.test(line)) {
     return {
       sequenceNumber: null,
       responseTime: null,
@@ -70,11 +70,6 @@ function isNonPingLine(line: string): boolean {
     /^\^C$/, // Control-C interrupt signal
   ];
 
-  // Don't skip lines that contain time measurements even if they start with PING
-  if (line.match(/time[=<]?\s*[\d.]+\s*ms/i)) {
-    return false;
-  }
-
   return skipPatterns.some((pattern) => pattern.test(line));
 }
 
@@ -90,7 +85,7 @@ function parseSuccessfulPing(line: string): {
   // Unix/Linux format: "64 bytes from 8.8.8.8: icmp_seq=6521 ttl=117 time=220.874 ms"
   // Also handles IPv6: "64 bytes from 2001:4860:4860::8888: icmp_seq=1 ttl=117 time=25.123 ms"
   const unixMatch = line.match(
-    /(\d+)\s+bytes\s+from\s+([\d.:a-f]+):\s+icmp_seq[=:](\d+)\s+ttl[=:](\d+)\s+time[=:]\s*([\d.]+)\s*ms/i,
+    /(\d+)\s+bytes\s+from\s+([\d.:a-f]+):\s+icmp_seq[=:](\d+)\s+ttl[=:](\d+)\s+time[=:]\s*(\d+(?:\.\d+)?)\s*ms/i,
   );
 
   if (unixMatch) {
@@ -117,7 +112,7 @@ function parseSuccessfulPing(line: string): {
   }
 
   // Alternative time extraction for various formats
-  const timeMatch = line.match(/time[=<:]?\s*([\d.]+)\s*ms/i);
+  const timeMatch = line.match(/time[=<:]?\s*(\d+(?:\.\d+)?)\s*ms/i);
   if (timeMatch) {
     const sourceIp = extractSourceIp(line);
     const ttlMatch = line.match(/ttl[=:]\s*(\d+)/i);

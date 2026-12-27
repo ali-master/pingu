@@ -1,15 +1,4 @@
-import { calculateJitter } from "./jitter";
-
-/**
- * Calculates network consistency score (0-100)
- */
-export function calculateConsistency(times: number[], jitterThreshold: number): number {
-  if (times.length === 0) return 0;
-
-  const jitter = calculateJitter(times);
+export function calculateConsistency(jitter: number | null, threshold: number): number {
   if (jitter === null) return 100;
-
-  // Consistency decreases as jitter increases
-  const consistencyScore = Math.max(0, 100 - (jitter / jitterThreshold) * 100);
-  return Math.round(consistencyScore * 100) / 100;
+  return Math.round(Math.max(0, 100 - (jitter / threshold) * 100) * 100) / 100;
 }
