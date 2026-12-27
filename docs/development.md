@@ -69,7 +69,7 @@ npm pack --dry-run
 | `bun run build:binary` | Current platform executable at `dist/pingu` or `dist/pingu.exe` using Bun’s experimental `--trim` |
 | `bun run build` | Both outputs |
 
-The `prepack` script rebuilds the portable CLI. Inspect the package contents before release. The archive should contain `dist/pingu.js`, `package.json`, `README.md` and `LICENCE`. Keep standalone runtimes, screenshots, documentation files and build maps out of the npm tarball.
+The `prepack` script rebuilds the portable CLI. Inspect the package contents before release. The archive should contain `dist/pingu.js`, `assets/logo.svg`, `package.json`, `README.md` and `LICENCE`. Keep standalone runtimes, screenshots, documentation files and build maps out of the npm tarball.
 
 ### Release paths for maintainers
 

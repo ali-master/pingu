@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="assets/logo.svg" width="104" height="104" alt="Pingu penguin with two signal waves">
+  <img src="https://raw.githubusercontent.com/ali-master/pingu/master/assets/logo.svg" width="104" height="104" alt="Pingu penguin with two signal waves">
   <h1>Pingu</h1>
   <p><strong>Watch latency and packet loss live in your terminal.</strong><br>
   See each reply, spot a spike, and save the whole session as JSON.</p>
 
   <a href="https://www.npmjs.com/package/@usex/pingu"><img alt="npm version" src="https://img.shields.io/npm/v/@usex/pingu?style=flat-square&amp;label=npm&amp;color=50f7bc&amp;labelColor=102438"></a>
   <a href="https://github.com/ali-master/pingu/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ali-master/pingu?style=flat-square&amp;label=binaries&amp;color=52caff&amp;labelColor=102438"></a>
-  <a href="LICENCE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ad9aff?style=flat-square&amp;labelColor=102438"></a>
+  <a href="https://github.com/ali-master/pingu/blob/master/LICENCE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ad9aff?style=flat-square&amp;labelColor=102438"></a>
 
-  <p><a href="#quick-start">Quick start</a> · <a href="#commands">Commands</a> · <a href="docs/cli.md">CLI guide</a> · <a href="docs/reports.md">JSON reports</a> · <a href="docs/development.md">Contribute</a></p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#commands">Commands</a> · <a href="https://github.com/ali-master/pingu/blob/master/docs/cli.md">CLI guide</a> · <a href="https://github.com/ali-master/pingu/blob/master/docs/reports.md">JSON reports</a> · <a href="https://github.com/ali-master/pingu/blob/master/docs/development.md">Contribute</a></p>
 </div>
 
-![Pingu showing 36 probes, a latency spike at 42 ms and one lost packet in a simulated session](assets/terminal.svg)
+![Pingu showing 36 probes, a latency spike at 42 ms and one lost packet in a simulated session](https://raw.githubusercontent.com/ali-master/pingu/master/assets/terminal.svg)
 
 ## Quick start
 
@@ -35,7 +35,7 @@ Press **Ctrl+C** to stop. Add `--export` before you start to save a JSON report 
 | [npm](https://www.npmjs.com/package/@usex/pingu) | Node.js 18.3+ and the system `ping` command. Zero runtime npm dependencies. |
 | [Standalone download](https://github.com/ali-master/pingu/releases/latest) | The system `ping` command. Available for macOS and Linux on x64 and ARM64, and Windows on x64. |
 
-[Install, upgrade, verify downloads, or enable shell completions →](docs/installation.md)
+[Install, upgrade, verify downloads, or enable shell completions →](https://github.com/ali-master/pingu/blob/master/docs/installation.md)
 
 ## Commands
 
@@ -89,7 +89,7 @@ Pingu prints the path to `pingu-127-0-0-1-<timestamp>.json` in your working dire
 jq '{host, loss: .analysis.packetLoss, jitter: .analysis.jitter}' pingu-127-0-0-1-*.json
 ```
 
-For automated checks, test the report’s packet loss explicitly. A completed run can exit successfully even if replies were lost. [See the CI example and full report schema](docs/reports.md).
+For automated checks, test the report’s packet loss explicitly. A completed run can exit successfully even if replies were lost. [See the CI example and full report schema](https://github.com/ali-master/pingu/blob/master/docs/reports.md).
 
 ## Develop locally
 
@@ -104,10 +104,10 @@ Use Bun 1.5+ and Node.js 24.15+ for development. Run `bun run typecheck`, `bun r
 
 | Guide | What's inside |
 | --- | --- |
-| [Installation](docs/installation.md) | Platform downloads, checksums, Bash, Zsh, Fish, upgrades and removal |
-| [CLI and dashboard](docs/cli.md) | Flags, terminal modes, examples, exit behavior and troubleshooting |
-| [Reports and metrics](docs/reports.md) | JSON fields, scoring, stability rules and automation |
-| [Development](docs/development.md) | Code map, test commands, builds and release checks |
-| [Brand assets](docs/brand.md) | Logo, social preview and terminal illustration |
+| [Installation](https://github.com/ali-master/pingu/blob/master/docs/installation.md) | Platform downloads, checksums, Bash, Zsh, Fish, upgrades and removal |
+| [CLI and dashboard](https://github.com/ali-master/pingu/blob/master/docs/cli.md) | Flags, terminal modes, examples, exit behavior and troubleshooting |
+| [Reports and metrics](https://github.com/ali-master/pingu/blob/master/docs/reports.md) | JSON fields, scoring, stability rules and automation |
+| [Development](https://github.com/ali-master/pingu/blob/master/docs/development.md) | Code map, test commands, builds and release checks |
+| [Brand assets](https://github.com/ali-master/pingu/blob/master/docs/brand.md) | Logo, social preview and terminal illustration |
 
-[Report a bug](https://github.com/ali-master/pingu/issues/new) · [Release notes](https://github.com/ali-master/pingu/releases) · [MIT license](LICENCE) · [Ali Torki](https://github.com/ali-master)
+[Report a bug](https://github.com/ali-master/pingu/issues/new) · [Release notes](https://github.com/ali-master/pingu/releases) · [MIT license](https://github.com/ali-master/pingu/blob/master/LICENCE) · [Ali Torki](https://github.com/ali-master)

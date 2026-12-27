@@ -1,6 +1,6 @@
 {
   "name": "@usex/pingu",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A modern ping utility with beautiful CLI output, real-time network analysis, and comprehensive performance metrics",
   "keywords": [
     "ping",
@@ -24,7 +24,8 @@
     "url": "https://github.com/ali-master/pingu/issues"
   },
   "files": [
-    "dist/pingu.js"
+    "dist/pingu.js",
+    "assets/logo.svg"
   ],
   "homepage": "https://github.com/ali-master/pingu#readme",
   "logo": "https://raw.githubusercontent.com/ali-master/pingu/master/assets/logo.svg",
