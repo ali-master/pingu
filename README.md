@@ -1,395 +1,113 @@
 <div align="center">
+  <img src="assets/logo.svg" width="104" height="104" alt="Pingu penguin with two signal waves">
+  <h1>Pingu</h1>
+  <p><strong>Watch latency and packet loss live in your terminal.</strong><br>
+  See each reply, spot a spike, and save the whole session as JSON.</p>
 
-![Pingu Logo](https://raw.githubusercontent.com/ali-master/pingu/master/assets/logo.svg)
+  <a href="https://www.npmjs.com/package/@usex/pingu"><img alt="npm version" src="https://img.shields.io/npm/v/@usex/pingu?style=flat-square&amp;label=npm&amp;color=50f7bc&amp;labelColor=102438"></a>
+  <a href="https://github.com/ali-master/pingu/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ali-master/pingu?style=flat-square&amp;label=binaries&amp;color=52caff&amp;labelColor=102438"></a>
+  <a href="LICENCE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ad9aff?style=flat-square&amp;labelColor=102438"></a>
 
-# 🐧 PINGU
-
-**A modern ping utility with beautiful CLI output, real-time network analysis, and comprehensive performance metrics**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Release](https://github.com/ali-master/pingu/actions/workflows/release.yml/badge.svg)](https://github.com/ali-master/pingu/actions/workflows/release.yml)
-
-[Features](#features) • [Installation](#installation) • [Usage](#usage) • [Development](#development) • [Contributing](#contributing)
-
+  <p><a href="#quick-start">Quick start</a> · <a href="#commands">Commands</a> · <a href="docs/cli.md">CLI guide</a> · <a href="docs/reports.md">JSON reports</a> · <a href="docs/development.md">Contribute</a></p>
 </div>
 
----
+![Pingu showing 36 probes, a latency spike at 42 ms and one lost packet in a simulated session](assets/terminal.svg)
 
-![Pingu terminal dashboard with a simulated latency trace and one lost packet](https://raw.githubusercontent.com/ali-master/pingu/master/assets/terminal.svg)
+## Quick start
 
-## ✨ Features
+Run a 20-packet check without a global install. Replace `1.1.1.1` with your host, or use `127.0.0.1` to try it locally.
 
-- 🎨 **Beautiful Terminal UI** - A live packet timeline, color-coded latency plot and responsive statistics
-- 📊 **Real-time Monitoring** - Live ping results with animated progress indicators
-- 🔍 **Comprehensive Analysis** - Detailed network quality metrics, jitter analysis, and performance scoring
-- 📱 **Responsive Design** - Adapts to different terminal sizes (narrow, medium, wide layouts)
-- 🌐 **Cross-platform** - Works on Windows, macOS, Linux, and OpenBSD
-- 📁 **Export Support** - Save detailed analysis results to JSON files
-- 🎯 **Advanced Metrics** - Packet loss, response time distribution, streak analysis, and more
-- ⚡ **Fast & Lightweight** - Standalone binaries and a portable npm CLI with zero runtime package dependencies
+```sh
+npx --yes @usex/pingu --chart -c 20 1.1.1.1
+```
 
-## 🚀 Quick Start
+For regular use, install the CLI once.
 
-### npm
-
-The npm CLI runs on Node.js 18.3+ and uses the system `ping` command. Standalone downloads include their own runtime.
-
-```bash
+```sh
 npm install --global @usex/pingu
-pingu -c 20 --chart 1.1.1.1
+pingu --chart 1.1.1.1
 ```
 
-### One-line Installation
+Press **Ctrl+C** to stop. Add `--export` before you start to save a JSON report when you stop.
 
-```bash
-# Install latest version for your platform (auto-detects OS/arch)
-curl -fsSL https://raw.githubusercontent.com/ali-master/pingu/master/scripts/install.sh | sh
+| Choose a build | What you need |
+| --- | --- |
+| [npm](https://www.npmjs.com/package/@usex/pingu) | Node.js 18.3+ and the system `ping` command. Zero runtime npm dependencies. |
+| [Standalone download](https://github.com/ali-master/pingu/releases/latest) | The system `ping` command. Available for macOS and Linux on x64 and ARM64, and Windows on x64. |
 
-# Force reinstall/upgrade without prompts
-curl -fsSL https://raw.githubusercontent.com/ali-master/pingu/master/scripts/install.sh | sh -s -- --force
+[Install, upgrade, verify downloads, or enable shell completions →](docs/installation.md)
+
+## Commands
+
+```text
+pingu [options] <host>
+pingu completion <bash|zsh|fish>
 ```
 
-> **Note**: The installer automatically detects your operating system and CPU architecture, downloads the appropriate binary, and installs it to your system. It will try to install to `/usr/local/bin` (with sudo if needed) or fall back to `~/.local/bin`. When run non-interactively (piped), it will automatically proceed with upgrades.
+| What you want to do | Run |
+| --- | --- |
+| Watch a connection until you stop it | `pingu example.com` |
+| Plot 30 probes with a four-row feed | `pingu -c 30 --chart -d 4 1.1.1.1` |
+| Check a slow link every two seconds on Unix | `pingu -i 2 -t 10 -s 128 example.com` |
+| Keep a report for later | `pingu -c 60 --export 1.1.1.1` |
+| Write plain text to a log | `pingu -c 10 127.0.0.1 > ping.log` |
 
-### Platform-specific Downloads
+<details>
+<summary><strong>All flags and defaults</strong></summary>
 
-#### macOS
-```bash
-# Apple Silicon (M1/M2/M3/M4)
-curl -L https://github.com/ali-master/pingu/releases/latest/download/pingu-macos-arm64 -o pingu
-chmod +x pingu && sudo mv pingu /usr/local/bin/
+| Flag | Purpose | Default |
+| --- | --- | --- |
+| `-c`, `--count N` | Stop after N probes | Continuous |
+| `-ch`, `--chart` | Plot round-trip times and losses | Off |
+| `-d`, `--display N` | Request up to N packet rows | 8 |
+| `-i`, `--interval SEC` | Seconds between probes on Unix | 1 |
+| `-t`, `--timeout SEC` | Reply timeout in seconds | 5 |
+| `-s`, `--size BYTES` | Payload size | 56 |
+| `-e`, `--export` | Save the full session as JSON | Off |
+| `-h`, `--help` | Print usage | — |
+| `-v`, `--version` | Print the installed version | — |
 
-# Intel (x86_64)
-curl -L https://github.com/ali-master/pingu/releases/latest/download/pingu-macos-amd64 -o pingu
-chmod +x pingu && sudo mv pingu /usr/local/bin/
+</details>
+
+## Read the signal
+
+**Start with the timeline.** History reads left to right. In chart mode, bar height shows round-trip time and `×` marks a loss. Check the peak in milliseconds before comparing two charts. Each plot scales to its visible samples.
+
+**Look up a packet.** The feed runs in the opposite direction, with the newest reply first. Widen your terminal for the analysis column and latency distribution. Set `NO_COLOR=1` to disable color.
+
+**Check the time window.** Received counts and loss cover the whole run. Live latency, jitter, quality, and streaks use the latest **256 packets**. This keeps memory bounded during continuous monitoring. With `--export`, Pingu retains every entry in memory and calculates the final report over the entire run.
+
+## Use the results
+
+```sh
+pingu -c 3 --chart --export 127.0.0.1
 ```
 
-#### Linux
-```bash
-# x86_64 (AMD64)
-curl -L https://github.com/ali-master/pingu/releases/latest/download/pingu-linux-amd64 -o pingu
-chmod +x pingu && sudo mv pingu /usr/local/bin/
+Pingu prints the path to `pingu-127-0-0-1-<timestamp>.json` in your working directory. With `jq`, inspect all matching reports in that directory. Use the exact filename to read just one run.
 
-# ARM64 (AArch64)
-curl -L https://github.com/ali-master/pingu/releases/latest/download/pingu-linux-arm64 -o pingu
-chmod +x pingu && sudo mv pingu /usr/local/bin/
+```sh
+jq '{host, loss: .analysis.packetLoss, jitter: .analysis.jitter}' pingu-127-0-0-1-*.json
 ```
 
-#### Windows
-```powershell
-# x86_64 (Intel/AMD)
-Invoke-WebRequest -Uri "https://github.com/ali-master/pingu/releases/latest/download/pingu-windows-amd64.exe" -OutFile "pingu.exe"
+For automated checks, test the report’s packet loss explicitly. A completed run can exit successfully even if replies were lost. [See the CI example and full report schema](docs/reports.md).
 
-# Add to PATH (optional)
-$env:PATH += ";$PWD"
-```
+## Develop locally
 
-## 🔄 Upgrading Pingu
-
-#### Automatic Upgrade
-
-```bash
-# Run the installer again to upgrade to the latest version
-curl -fsSL https://raw.githubusercontent.com/ali-master/pingu/master/scripts/install.sh | sh
-```
-
-The installer will:
-- Detect your existing installation
-- Prompt you to confirm the upgrade
-- Backup your current binary (with timestamp)
-- Install the latest version
-- Verify the installation
-
-#### Manual Upgrade
-
-```bash
-# Check your current version
-pingu --version
-
-# Download the latest version for your platform
-# (Replace with your specific platform from the examples above)
-curl -L https://github.com/ali-master/pingu/releases/latest/download/pingu-linux-amd64 -o pingu-new
-
-# Replace the existing binary
-chmod +x pingu-new
-sudo mv pingu-new /usr/local/bin/pingu
-
-# Verify the upgrade
-pingu --version
-```
-
-#### Version Management
-
-```bash
-# Check latest release version
-curl -s https://api.github.com/repos/ali-master/pingu/releases/latest | grep tag_name
-
-# Download a specific version (replace v1.0.0 with desired version)
-curl -L https://github.com/ali-master/pingu/releases/download/v1.0.0/pingu-linux-amd64 -o pingu
-```
-
-### From Source
-
-```bash
-# Requires Bun 1.5+ and the system ping command
+```sh
 git clone https://github.com/ali-master/pingu.git
 cd pingu
-bun install
-bun run build
-
-# Binary will be available at ./dist/pingu
-```
-
-## 🗑️ Uninstalling Pingu
-
-### Automatic Uninstall
-
-If you installed Pingu using the installation script, you can remove it with:
-
-```bash
-# Remove from system-wide location
-sudo rm -f /usr/local/bin/pingu
-
-# Or remove from user location
-rm -f ~/.local/bin/pingu
-rm -f ~/bin/pingu
-
-# Windows users
-# Remove from user directory
-Remove-Item "$HOME\.pingu\pingu.exe" -Force
-Remove-Item "$HOME\.pingu" -Force
-```
-
-### Complete Uninstall
-
-To completely remove Pingu and all related files:
-
-```bash
-# 1. Remove the binary
-sudo rm -f /usr/local/bin/pingu
-rm -f ~/.local/bin/pingu
-rm -f ~/bin/pingu
-
-# 2. Remove shell completions (if installed)
-# Bash
-rm -f ~/.local/share/bash-completion/completions/pingu
-sudo rm -f /usr/local/etc/bash_completion.d/pingu
-
-# Zsh
-rm -f ~/.local/share/zsh/site-functions/_pingu
-
-# Fish
-rm -f ~/.config/fish/completions/pingu.fish
-
-# 3. Remove any configuration files (if any)
-rm -rf ~/.config/pingu
-rm -rf ~/.pingu
-
-# 4. Clean up PATH (if manually added)
-# Edit your shell config file (.bashrc, .zshrc, etc.) and remove any lines containing:
-# export PATH="$PATH:/path/to/pingu"
-```
-
-### Verify Uninstallation
-
-```bash
-# Check if pingu is removed
-which pingu  # Should return nothing
-pingu --version  # Should return "command not found"
-```
-
-## 📖 Usage
-
-### Basic Usage
-
-```bash
-# Ping a host continuously
-pingu google.com
-
-# Ping with specific count
-pingu -c 10 8.8.8.8
-
-# Ping with custom interval and timeout
-pingu --count 5 --interval 2 --timeout 10 example.com
-
-# Export results to JSON
-pingu -e --count 20 cloudflare.com
-```
-
-### Command Line Options
-
-```
-Usage
-  $ pingu <host>
-  $ pingu completion <shell>
-
-Options
-  --count, -c       Number of ping packets to send (default: unlimited)
-  --chart, -ch      Display chart (default: false)
-  --display, -d     Number of ping packets to display (default: 8)
-  --interval, -i    Seconds between packets on Unix (default: 1)
-  --timeout, -t     Time to wait for a response, in seconds (default: 5)
-  --size, -s        Number of data bytes to be sent (default: 56)
-  --export, -e      Export results to JSON file after completion
-
-Commands
-  completion <shell>    Generate shell completion script (bash, zsh, fish)
-
-Examples
-  $ pingu google.com
-  $ pingu -c 10 8.8.8.8
-  $ pingu --count 5 --interval 2 example.com
-  $ pingu -e -c 100 cloudflare.com
-  $ pingu completion bash > ~/.local/share/bash-completion/completions/pingu
-```
-
-### Reading the dashboard
-
-The packet feed shows the newest replies first. The history strip runs from oldest to newest, with a cross for each loss. Use `--chart` to replace that strip with a latency plot scaled to the highest visible sample. Each bar represents a packet. The quality meter runs from 0 to 100.
-
-Packet counts and loss cover the entire session. Latency, streaks and quality use the latest 256 packets. Pingu keeps only that window or the requested `--display` history, whichever is larger. With `--export` it keeps all entries in memory and writes a full-session JSON report on completion or Ctrl+C. On systems that only report missing replies in the final summary, Pingu appends those timeouts at the end. Their exact positions are unknown.
-
-## 🎨 Responsive Design
-
-The dashboard adjusts to both terminal width and height. Small terminals show a compact summary. Wider terminals add a second column for timing and streaks, then the response time distribution as space permits.
-
-Set `NO_COLOR=1` to disable color. When piped to a file or another command, Pingu prints one line per observed reply or error followed by a plain-text summary.
-
-## 📊 Network Quality Metrics
-
-Pingu analyzes your network connection and provides detailed metrics:
-
-- **Network Quality Score** (0-100): Overall connection quality
-- **Jitter Analysis**: Response time variability measurement
-- **Consistency Score**: Network stability assessment
-- **Packet Loss Tracking**: Real-time loss percentage calculation
-- **Response Time Distribution**: Categorized latency analysis
-- **Streak Tracking**: Success/failure pattern analysis
-
-## 🐚 Shell Completions
-
-Pingu includes built-in shell completion support for bash, zsh, and fish shells, providing intelligent tab completion for all commands and options.
-
-### Quick Setup
-
-The installer automatically sets up completions, but you can also configure them manually:
-
-**Bash:**
-```bash
-# Generate and install completion
-pingu completion bash > ~/.local/share/bash-completion/completions/pingu
-
-# Add to ~/.bashrc
-source ~/.local/share/bash-completion/completions/pingu
-```
-
-**Zsh:**
-```bash
-# Generate and install completion
-pingu completion zsh > ~/.local/share/zsh/site-functions/_pingu
-
-# Add to ~/.zshrc
-fpath=(~/.local/share/zsh/site-functions $fpath)
-autoload -U compinit && compinit
-```
-
-**Fish:**
-```bash
-# Generate and install completion (auto-loaded)
-pingu completion fish > ~/.config/fish/completions/pingu.fish
-```
-
-### Completion Features
-
-- **🎯 Smart option completion** - Tab complete all flags and options
-- **🔢 Value suggestions** - Intelligent suggestions for numeric options (count, interval, timeout)
-- **🌐 Hostname completion** - Common hosts like `google.com`, `8.8.8.8`, `1.1.1.1`
-- **📝 Contextual help** - Descriptions for all options and commands
-- **⚡ Subcommand support** - Complete the `completion` command and shell types
-
-### Usage Examples
-
-```bash
-# Tab completion for options
-pingu --c<TAB>          # → --count --chart
-pingu --count <TAB>     # → 1 2 3 4 5 10 20 50 100
-
-# Hostname completion
-pingu goo<TAB>          # → google.com
-pingu 8.<TAB>           # → 8.8.8.8
-
-# Completion command
-pingu completion <TAB>  # → bash zsh fish
-```
-
-## 🛠️ Development
-
-### Prerequisites
-
-- [Bun](https://bun.sh/) 1.5+ for installation and builds
-- Node.js 24.15+ for development tools and the system `ping` command
-
-### Development Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/ali-master/pingu.git
-cd pingu
-
-# Install dependencies
-bun install
-
-# Start development mode against loopback
+bun install --frozen-lockfile
 bun run dev --chart 127.0.0.1
-
-# Type checking
-bun run typecheck
-
-# Run tests
-bun run test
-
-# Build for production
-bun run build
 ```
 
-### Project Structure
+Use Bun 1.5+ and Node.js 24.15+ for development. Run `bun run typecheck`, `bun run test`, and `bun run build` before submitting changes.
 
-- `src/cli.ts` parses and validates arguments, help and completions.
-- `src/run-ping.ts` manages the child process, input lines, signals and terminal refresh.
-- `src/session.ts` tracks counts, bounds the live history and prepares JSON reports.
-- `src/analyzer.ts` computes statistics from parsed entries or raw ping output.
-- `src/dashboard.ts` renders the terminal view and plain-text logs.
+| Guide | What's inside |
+| --- | --- |
+| [Installation](docs/installation.md) | Platform downloads, checksums, Bash, Zsh, Fish, upgrades and removal |
+| [CLI and dashboard](docs/cli.md) | Flags, terminal modes, examples, exit behavior and troubleshooting |
+| [Reports and metrics](docs/reports.md) | JSON fields, scoring, stability rules and automation |
+| [Development](docs/development.md) | Code map, test commands, builds and release checks |
+| [Brand assets](docs/brand.md) | Logo, social preview and terminal illustration |
 
-`bun run build:cli` produces `dist/pingu.js` for npm. `bun run build:binary` produces the standalone `dist/pingu` for the current platform using Bun’s experimental `--trim` flag. `bun run build` builds both.
-
-## 🤝 Contributing
-
-We welcome contributions! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
-
-### Areas for Contribution
-
-- 🐛 Bug fixes and performance improvements
-- ✨ New features and analysis metrics
-- 📱 UI/UX enhancements and responsive design
-- 🌍 Internationalization and localization
-- 📚 Documentation improvements
-- 🧪 Test coverage expansion
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENCE](LICENCE) file for details.
-
-## 🙏 Acknowledgments
-
-- Inspired by traditional ping utilities but with modern UX principles
-- Special thanks to the open-source community for tools and libraries
-
----
-
-<div align="center">
-
-**[⬆ Back to Top](#-pingu)**
-
-Made with 🐧 by [Ali Torki](https://github.com/ali-master)
-
-</div>
+[Report a bug](https://github.com/ali-master/pingu/issues/new) · [Release notes](https://github.com/ali-master/pingu/releases) · [MIT license](LICENCE) · [Ali Torki](https://github.com/ali-master)

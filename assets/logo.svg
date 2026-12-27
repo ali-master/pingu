@@ -1,68 +1,34 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-labelledby="name description">
+  <title id="name">Pingu</title>
+  <desc id="description">A penguin with a golden beak and two returning ping waves above its head.</desc>
   <defs>
-    <linearGradient id="minimalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    <linearGradient id="ocean" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#15324a"/>
+      <stop offset="1" stop-color="#081424"/>
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge> 
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="signal" x1="0" y1=".1" x2="1" y2=".6">
+      <stop stop-color="#50f7bc"/>
+      <stop offset="1" stop-color="#52caff"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect x="4" y="4" width="248" height="248" rx="66"/>
+    </clipPath>
   </defs>
-  
-  <!-- Clean background -->
-<!--  <rect width="200" height="200" fill="#ffffff"/>-->
-  
-  <!-- Minimalist ping wave representation -->
-  <g transform="translate(100,100)" opacity="0.3">
-    <circle cx="0" cy="0" r="80" fill="none" stroke="#667eea" stroke-width="1" stroke-dasharray="2,4">
-      <animate attributeName="r" values="80;90;80" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="0" r="60" fill="none" stroke="#764ba2" stroke-width="1" stroke-dasharray="1,3">
-      <animate attributeName="r" values="60;70;60" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#667eea" stroke-width="1" stroke-dasharray="3,2">
-      <animate attributeName="r" values="40;50;40" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
+  <g clip-path="url(#tile)">
+    <path fill="url(#ocean)" d="M0 0h256v256H0z"/>
+    <g fill="none" stroke="url(#signal)" stroke-width="15" stroke-linecap="round">
+      <path d="M72 48Q128 3 184 48"/>
+      <path d="M96 70Q128 44 160 70"/>
+    </g>
+    <path fill="url(#signal)" d="M0 208C42 182 21 91 101 85C59 107 72 193 52 264H0ZM256 208C214 182 235 91 155 85C197 107 184 193 204 264H256Z"/>
+    <path fill="#f3fbff" d="M43 256C43 218 55 215 55 164C55 106 88 88 119 111Q128 118 137 111C168 88 201 106 201 164C201 215 213 218 213 256Z"/>
+    <path fill="#d2ebfb" d="M43 256Q51 223 85 213Q127 201 169 213Q203 223 213 256Z"/>
+    <path fill="#f3fbff" d="M63 256Q76 218 128 218T193 256Z"/>
+    <g fill="#0b1c2f">
+      <rect x="79" y="136" width="20" height="30" rx="10"/>
+      <rect x="157" y="136" width="20" height="30" rx="10"/>
+    </g>
+    <path fill="#ffb143" d="M99 181Q128 154 157 181Q143 206 128 207Q113 206 99 181Z"/>
+    <path fill="#ff803d" d="M99 181Q128 190 157 181Q143 206 128 207Q113 206 99 181Z"/>
   </g>
-  
-  <!-- Simplified penguin icon -->
-  <g transform="translate(100,100)">
-    <!-- Main silhouette -->
-    <path d="M-20,10 Q-20,-25 0,-35 Q20,-25 20,10 Q20,30 0,35 Q-20,30 -20,10 Z" 
-          fill="url(#minimalGradient)" filter="url(#glow)"/>
-    
-    <!-- Simple eyes -->
-    <circle cx="-7" cy="-18" r="2" fill="#ffffff"/>
-    <circle cx="7" cy="-18" r="2" fill="#ffffff"/>
-    <circle cx="-7" cy="-17" r="1" fill="#333333"/>
-    <circle cx="7" cy="-17" r="1" fill="#333333"/>
-    
-    <!-- Minimal beak -->
-    <circle cx="0" cy="-12" r="2" fill="#ff6b35"/>
-    
-    <!-- Subtle belly -->
-    <ellipse cx="0" cy="5" rx="10" ry="15" fill="#ffffff" opacity="0.8"/>
-  </g>
-  
-  <!-- Ping signal dots -->
-  <g opacity="0.6">
-    <circle cx="130" cy="70" r="3" fill="#667eea">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="1s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="160" cy="100" r="2" fill="#764ba2">
-      <animate attributeName="opacity" values="1;0.6;1" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="140" cy="130" r="2" fill="#667eea">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Typography element -->
-  <text x="100" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" 
-        font-size="14" font-weight="600" fill="#667eea" opacity="0.7">PINGU</text>
 </svg>

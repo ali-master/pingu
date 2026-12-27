@@ -1,0 +1,92 @@
+{
+  "host": "127.0.0.1",
+  "timestamp": "2026-12-27T10:55:36.261Z",
+  "duration": "2s",
+  "options": {
+    "count": 3,
+    "interval": 1,
+    "timeout": 5,
+    "size": 56
+  },
+  "summary": {
+    "totalPackets": 3,
+    "successfulPackets": 3,
+    "failedPackets": 0,
+    "successRate": 100
+  },
+  "analysis": {
+    "totalPackets": 3,
+    "successfulPackets": 3,
+    "failedPackets": 0,
+    "minSuccessTime": 0.05,
+    "minSuccessTimeHuman": "50 microseconds (instant)",
+    "maxSuccessTime": 0.096,
+    "maxSuccessTimeHuman": "96 microseconds (instant)",
+    "avgSuccessTime": 0.07433333333333333,
+    "medianSuccessTime": 0.077,
+    "responseTimeStdDev": 0.018873850222522755,
+    "successRate": 100,
+    "failureRate": 0,
+    "timeoutRate": 0,
+    "unreachableRate": 0,
+    "packetLoss": 0,
+    "jitter": 0.0365,
+    "consistency": 99.93,
+    "longestSuccessStreak": 3,
+    "longestFailureStreak": 0,
+    "currentStreak": {
+      "type": "success",
+      "count": 3
+    },
+    "timeouts": 0,
+    "unreachableHosts": 0,
+    "otherErrors": 0,
+    "responseTimes": [
+      0.077,
+      0.05,
+      0.096
+    ],
+    "sequenceNumbers": [
+      0,
+      1,
+      2
+    ],
+    "timeDistribution": {
+      "0-50ms": 3,
+      "51-100ms": 0,
+      "101-200ms": 0,
+      "201-500ms": 0,
+      "500ms+": 0
+    },
+    "networkQualityScore": 99.98,
+    "networkQualityText": "Excellent",
+    "isStable": true,
+    "recommendedAction": "Excellent network performance. No action required."
+  },
+  "entries": [
+    {
+      "sequenceNumber": 0,
+      "responseTime": 0.077,
+      "isSuccess": true,
+      "errorType": null,
+      "ttl": 64,
+      "sourceIp": "127.0.0.1"
+    },
+    {
+      "sequenceNumber": 1,
+      "responseTime": 0.05,
+      "isSuccess": true,
+      "errorType": null,
+      "ttl": 64,
+      "sourceIp": "127.0.0.1"
+    },
+    {
+      "sequenceNumber": 2,
+      "responseTime": 0.096,
+      "isSuccess": true,
+      "errorType": null,
+      "ttl": 64,
+      "sourceIp": "127.0.0.1"
+    }
+  ]
+}
